@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio profissional de Elton Lima Araujo - Estudante de Sistemas de Informação (IFSP), Desenvolvedor de Software e Pesquisador em TI.">
+    <title>Elton Lima Araujo | Portfólio Profissional</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Estilos CSS / Design System -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CDNs: Three.js (WebGL 3D Engine) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- CDNs: GSAP & ScrollTrigger (Coreografia de Scroll) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- CDNs: Motion One / Motion.dev (Micro-interações UI) -->
+    <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.umd.js"></script>
+
+    <!-- Script Principal da Aplicação com defer -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- CABEÇALHO & NAVEGAÇÃO -->
+    <header>
+        <a href="#home" class="logo">Elton<span>.</span>Araujo</a>
+        <div class="nav-container">
+            <nav aria-label="Navegação Principal">
+                <ul>
+                    <li><a href="#home">Sobre</a></li>
+                    <li><a href="#habilidades">Habilidades</a></li>
+                    <li><a href="#experiencia">Trajetória</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="theme-toggle" title="Alternar Tema" aria-label="Alternar entre modo claro e escuro">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- SEÇÃO HERO COM THREE.JS 3D BACKGROUND -->
+        <section class="hero" id="home">
+            <div id="hero-canvas-container" class="hero-canvas-container" aria-hidden="true"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+
+            <div class="hero-content">
+                <h1>Elton Lima <span>Araujo</span></h1>
+                <div class="typewriter" id="typewriter-text" aria-live="polite"></div>
+                <p>Estudante de Sistemas de Informação (IFSP) focado em soluções inovadoras de TI para serviços financeiros. Apaixonado por tecnologia, ciência de dados, arquiteturas e desenvolvimento de software.</p>
+                <div class="btn-group">
+                    <a href="#projetos" class="btn btn-primary">Ver Projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a href="#contato" class="btn btn-outline">Entrar em Contato</a>
+                </div>
+            </div>
+
+            <div class="hero-profile">
+                <div class="profile-img-container">
+                    <img src="sua-foto.jpg" alt="Foto de Elton Lima Araujo" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Elton+Araujo&size=300&background=0284c7&color=ffffff';">
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SKILLS & TECH STACK -->
+        <section id="habilidades">
+            <h2 class="section-title">Tech Stack & Habilidades</h2>
+            
+            <div class="skills-grid-clean">
+                
+                <!-- CATEGORIA 1: LINGUAGENS -->
+                <div class="skill-card-clean card-clean">
+                    <div class="skill-card-header">
+                        <i class="fa-solid fa-code" aria-hidden="true"></i>
+                        <h3>Linguagens</h3>
+                    </div>
+                    <div class="skill-items-list">
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>Python</span>
+                                <span class="level">Avançado</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="85%" style="width: 85%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>SQL</span>
+                                <span class="level">Intermediário</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="75%" style="width: 75%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>C / C++</span>
+                                <span class="level">Intermediário</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="70%" style="width: 70%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>Assembly (Neander)</span>
+                                <span class="level">Acadêmico</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="60%" style="width: 60%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CATEGORIA 2: FRAMEWORKS & LIBS -->
+                <div class="skill-card-clean card-clean">
+                    <div class="skill-card-header">
+                        <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+                        <h3>Frameworks & Libs</h3>
+                    </div>
+                    <div class="skill-items-list">
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>React</span>
+                                <span class="level">Intermediário</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="75%" style="width: 75%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>OpenGL</span>
+                                <span class="level">Intermediário</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="65%" style="width: 65%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>NLTK (NLP)</span>
+                                <span class="level">Intermediário</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="70%" style="width: 70%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>Vite / Ant Design</span>
+                                <span class="level">Intermediário</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="70%" style="width: 70%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CATEGORIA 3: ARQUITETURA & ENGENHARIA -->
+                <div class="skill-card-clean card-clean">
+                    <div class="skill-card-header">
+                        <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
+                        <h3>Arquitetura & Engenharia</h3>
+                    </div>
+                    <div class="skill-items-list">
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>Programação Orientada a Objetos (POO)</span>
+                                <span class="level">Sólido</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="85%" style="width: 85%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>Padrão MVC</span>
+                                <span class="level">Sólido</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="80%" style="width: 80%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>Redes de Computadores</span>
+                                <span class="level">Sólido</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="80%" style="width: 80%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>Estruturas de Dados</span>
+                                <span class="level">Intermediário</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="75%" style="width: 75%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CATEGORIA 4: FERRAMENTAS & GESTÃO -->
+                <div class="skill-card-clean card-clean">
+                    <div class="skill-card-header">
+                        <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+                        <h3>Ferramentas & Gestão</h3>
+                    </div>
+                    <div class="skill-items-list">
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>Git & GitHub</span>
+                                <span class="level">Avançado</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="85%" style="width: 85%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>Gestão de Processos (Admin)</span>
+                                <span class="level">Avançado</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="90%" style="width: 90%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>VS Code / Ambiente Dev</span>
+                                <span class="level">Avançado</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="90%" style="width: 90%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-item-info">
+                                <span>Notion / Pacote Office</span>
+                                <span class="level">Avançado</span>
+                            </div>
+                            <div class="skill-bar-bg"><div class="skill-bar-fill" data-progress="90%" style="width: 90%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO TRAJETÓRIA & EXPERIÊNCIA -->
+        <section id="experiencia">
+            <h2 class="section-title">Trajetória & Impacto</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="timeline-content card-clean">
+                        <span class="timeline-date">Mai/2025 - Presente</span>
+                        <h3 class="timeline-title">Estagiário de TI</h3>
+                        <h4 class="timeline-subtitle">Ativa Investimentos S.A.</h4>
+                        <ul class="impact-list">
+                            <li><span class="impact-highlight">Automação de Relatórios:</span> Desenvolveu scripts que reduziram o tempo de consolidação de dados operacionais e otimizaram relatórios estratégicos.</li>
+                            <li><span class="impact-highlight">Estabilidade da Plataforma:</span> Monitoramento proativo de métricas de uso e saúde do sistema, garantindo alta disponibilidade financeira.</li>
+                            <li><span class="impact-highlight">Garantia de Qualidade (QA):</span> Execução de testes em atualizações críticas para prevenir falhas em produção.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content card-clean">
+                        <span class="timeline-date">Nov/2024 - Mai/2025</span>
+                        <h3 class="timeline-title">Monitor de Qualidade</h3>
+                        <h4 class="timeline-subtitle">Teleperformance CRM S.A.</h4>
+                        <ul class="impact-list">
+                            <li><span class="impact-highlight">Melhoria de SLAs e CSAT:</span> Avaliação de atendimentos com aplicação de feedbacks baseados em dados, elevando a satisfação dos clientes.</li>
+                            <li><span class="impact-highlight">Otimização de Processos:</span> Revisão e reestruturação de scripts operacionais, aumentando a eficiência do time.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content card-clean">
+                        <span class="timeline-date">2024 - 2027</span>
+                        <h3 class="timeline-title">Bacharelado em Sistemas de Informação</h3>
+                        <h4 class="timeline-subtitle">Instituto Federal de São Paulo (IFSP)</h4>
+                        <ul class="impact-list">
+                            <li><span class="impact-highlight">Formação Superior:</span> Foco em arquitetura de software, infraestrutura, computação gráfica e inteligência artificial.</li>
+                            <li><span class="impact-highlight">Destaque Acadêmico:</span> Artigo científico publicado na prestigiada Revista REGRASP sobre infraestrutura de redes.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content card-clean">
+                        <span class="timeline-date">Ensino Técnico</span>
+                        <h3 class="timeline-title">Técnico em Administração</h3>
+                        <h4 class="timeline-subtitle">Formação Profissionalizante</h4>
+                        <ul class="impact-list">
+                            <li><span class="impact-highlight">Visão de Negócios:</span> Base sólida em gestão organizacional, processos financeiros e análise de indicadores.</li>
+                            <li><span class="impact-highlight">Ponte TI & Negócio:</span> Habilidade para alinhar requisitos técnicos de desenvolvimento com objetivos comerciais.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO PROJETOS & PESQUISAS -->
+        <section id="projetos">
+            <h2 class="section-title">Projetos & Pesquisas</h2>
+            
+            <div class="projects-wrapper">
+                
+                <!-- PROJETO 1 -->
+                <div class="project-row card-clean">
+                    <div class="project-card-info">
+                        <h3>Simulador do Sistema Solar 3D</h3>
+                        <div class="tech-stack">
+                            <span>C++</span> <span>OpenGL</span> <span>Computação Gráfica</span>
+                        </div>
+                        <p>Simulação 3D interativa do sistema solar desenvolvida em C++ com a biblioteca gráfica OpenGL. O ambiente renderiza planetas texturizados, a Lua, os anéis de Saturno e um fundo gerado com 2.000 estrelas.</p>
+                        <div>
+                            <a href="https://github.com/joaogust/Sistema_Solar_OpenGL" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver Repositório <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="carousel-container" data-carousel>
+                        <button class="carousel-btn prev" data-carousel-btn="prev" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                        <button class="carousel-btn next" data-carousel-btn="next" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                        <div class="carousel-track" data-carousel-track>
+                            <div class="carousel-slide">
+                                <div class="media-placeholder">
+                                    <i class="fa-solid fa-cubes-stacked" aria-hidden="true"></i>
+                                    <span>Demonstração 3D / Imagem 1</span>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="media-placeholder">
+                                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                                    <span>Renderização dos Planetas / Imagem 2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-dots" data-carousel-dots></div>
+                    </div>
+                </div>
+
+                <!-- PROJETO 2 -->
+                <div class="project-row card-clean">
+                    <div class="project-card-info">
+                        <h3>IGDb - Catálogo de Jogos</h3>
+                        <div class="tech-stack">
+                            <span>React v19</span> <span>Vite</span> <span>Ant Design</span> <span>Context API</span>
+                        </div>
+                        <p>Single Page Application (SPA) inspirada no IMDb e Steam, que atua como um catálogo colaborativo de jogos. Possui sistema de autenticação simulado, navegação dinâmica e filtros avançados.</p>
+                        <div>
+                            <a href="https://github.com/AndreyGustavo267/catalogo-de-jogos.git" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver Repositório <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="carousel-container" data-carousel>
+                        <button class="carousel-btn prev" data-carousel-btn="prev" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                        <button class="carousel-btn next" data-carousel-btn="next" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                        <div class="carousel-track" data-carousel-track>
+                            <div class="carousel-slide">
+                                <div class="media-placeholder">
+                                    <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+                                    <span>Interface do Catálogo / Imagem 1</span>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="media-placeholder">
+                                    <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                                    <span>Filtros & Navegação / Imagem 2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-dots" data-carousel-dots></div>
+                    </div>
+                </div>
+
+                <!-- PROJETO 3 -->
+                <div class="project-row card-clean">
+                    <div class="project-card-info">
+                        <h3>Detector de Plágio via Álgebra Linear</h3>
+                        <div class="tech-stack">
+                            <span>Python</span> <span>NLTK (NLP)</span> <span>Matemática Aplicada</span>
+                        </div>
+                        <p>Software de NLP que converte textos em vetores numéricos Rⁿ utilizando ponderação TF-IDF. O sistema determina o grau de similaridade textual calculando manualmente o Cosseno do Ângulo.</p>
+                        <div>
+                            <a href="https://github.com/joaogust/SPOMVAL_Detector-de-Plagios.git" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver Repositório <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="carousel-container" data-carousel>
+                        <button class="carousel-btn prev" data-carousel-btn="prev" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                        <button class="carousel-btn next" data-carousel-btn="next" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                        <div class="carousel-track" data-carousel-track>
+                            <div class="carousel-slide">
+                                <div class="media-placeholder">
+                                    <i class="fa-solid fa-square-root-variable" aria-hidden="true"></i>
+                                    <span>Análise Vetorial / Imagem 1</span>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="media-placeholder">
+                                    <i class="fa-solid fa-file-contract" aria-hidden="true"></i>
+                                    <span>Resultado do Comparador / Imagem 2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-dots" data-carousel-dots></div>
+                    </div>
+                </div>
+
+                <!-- PROJETO 4 -->
+                <div class="project-row card-clean">
+                    <div class="project-card-info">
+                        <h3>Sistema Bancário</h3>
+                        <div class="tech-stack">
+                            <span>Python</span> <span>POO</span> <span>Regras de Negócio</span>
+                        </div>
+                        <p>Aplicação focada em simular a lógica de operações financeiras. Implementa controle de saldo, transações, validações de segurança e conceitos sólidos de Programação Orientada a Objetos.</p>
+                        <div>
+                            <a href="https://github.com/joaogust/Sistema-Bancario" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver Repositório <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="carousel-container" data-carousel>
+                        <button class="carousel-btn prev" data-carousel-btn="prev" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                        <button class="carousel-btn next" data-carousel-btn="next" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                        <div class="carousel-track" data-carousel-track>
+                            <div class="carousel-slide">
+                                <div class="media-placeholder">
+                                    <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                                    <span>Fluxo de Transações / Imagem 1</span>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="media-placeholder">
+                                    <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+                                    <span>Operações Bancárias / Imagem 2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-dots" data-carousel-dots></div>
+                    </div>
+                </div>
+
+                <!-- PROJETO 5 -->
+                <div class="project-row card-clean">
+                    <div class="project-card-info">
+                        <h3>Montador Arquitetura Neander</h3>
+                        <div class="tech-stack">
+                            <span>Arquitetura de Computadores</span> <span>Assembly</span>
+                        </div>
+                        <p>Tradutor de código construído para converter instruções em linguagem de montagem (Assembly) para linguagem de máquina de baixo nível, baseado no modelo hipotético da arquitetura Neander.</p>
+                        <div>
+                            <a href="https://github.com/tgalva0/Neander-Assembler" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver Repositório <i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="carousel-container" data-carousel>
+                        <button class="carousel-btn prev" data-carousel-btn="prev" aria-label="Slide anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                        <button class="carousel-btn next" data-carousel-btn="next" aria-label="Próximo slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                        <div class="carousel-track" data-carousel-track>
+                            <div class="carousel-slide">
+                                <div class="media-placeholder">
+                                    <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+                                    <span>Conversão Assembly / Imagem 1</span>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="media-placeholder">
+                                    <i class="fa-solid fa-code" aria-hidden="true"></i>
+                                    <span>Mapa de Memória / Imagem 2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-dots" data-carousel-dots></div>
+                    </div>
+                </div>
+
+                <!-- PROJETO 6 (Artigo com PDF Viewer) -->
+                <div class="project-row card-clean">
+                    <div class="project-card-info">
+                        <h3>Artigo de Redes de Computadores</h3>
+                        <div class="tech-stack">
+                            <span>Pesquisa Acadêmica</span> <span>Infraestrutura</span> <span>Redes</span>
+                        </div>
+                        <p>Trabalho científico focado em infraestrutura e redes de computadores. A pesquisa foi oficialmente reconhecida e publicada na prestigiada Revista REGRASP.</p>
+                        <div>
+                            <a href="https://regrasp.spo.ifsp.edu.br/index.php/regrasp/article/view/1300" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ler na REGRASP <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="pdf-viewer-container">
+                        <embed src="artigo-redes.pdf" type="application/pdf" title="Visualizador do Artigo Científico sobre Redes">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ & CONTATO -->
+    <footer id="contato">
+        <h2 class="section-title" style="font-size: 1.85rem;">Vamos Conectar</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem; max-width: 500px; margin-inline: auto;">Aberto a novas oportunidades em tecnologia, desenvolvimento e soluções financeiras.</p>
+        
+        <div class="social-links">
+            <a href="mailto:eltonlimaaraujo@outlook.com" title="Email" aria-label="Enviar Email para Elton"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+            <a href="https://linkedin.com/in/elton-lima-araujo" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Perfil no LinkedIn de Elton Lima Araujo"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+            <a href="https://github.com/Elton1466" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="Perfil no GitHub de Elton Lima Araujo"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        </div>
+        
+        <p style="color: var(--text-dim); font-size: 0.85rem;">© 2026 Elton Lima Araujo. Desenvolvido com Three.js, GSAP, Motion One & Design System.</p>
+    </footer>
+
+</body>
+</html>

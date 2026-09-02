@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elton Lima Araujo | Portfólio</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= CSS (ESTILOS CLEAN - AZUL & CINZA) ================= */
+        :root {
+            --bg-color: #0b0f19;
+            --surface-color: #151d2a;
+            --surface-hover: #1e293b;
+            --border-color: #243144;
+            
+            --primary-blue: #0284c7;
+            --accent-blue: #38bdf8;
+            --light-blue-bg: rgba(2, 132, 199, 0.1);
+            
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --btn-text: #ffffff;
+            
+            --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-mono: 'Courier New', Courier, monospace;
+        }
+
+        body.light-mode {
+            --bg-color: #f8fafc;
+            --surface-color: #ffffff;
+            --surface-hover: #f1f5f9;
+            --border-color: #e2e8f0;
+            
+            --primary-blue: #0284c7;
+            --accent-blue: #0369a1;
+            --light-blue-bg: rgba(2, 132, 199, 0.08);
+            
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --btn-text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            line-height: 1.6;
+        }
+
+        .card-clean {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .card-clean:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        /* Header & Nav */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.4s ease, border-color 0.4s ease;
+        }
+
+        body.light-mode header {
+            background: rgba(248, 250, 252, 0.85);
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+        
+        .logo span { color: var(--primary-blue); }
+
+        .nav-container { display: flex; align-items: center; gap: 2rem; }
+        nav ul { display: flex; list-style: none; gap: 2rem; }
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        nav a:hover {
+            color: var(--primary-blue);
+        }
+
+        .theme-toggle {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary-neon);
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            padding: 7rem 8% 3rem;
+            gap: 3rem;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .hero h1 span {
+            color: var(--primary-blue);
+        }
+
+        .typewriter {
+            font-family: var(--font-mono);
+            font-size: 1.25rem;
+            color: var(--accent-blue);
+            margin-bottom: 1.5rem;
+            min-height: 35px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-profile {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-img-container {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--border-color));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: var(--bg-color);
+            display: block;
+        }
+
+        .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            padding: 0.75rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--btn-text);
+        }
+        .btn-primary:hover {
+            background: #02699c;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        section { padding: 5rem 8%; }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+            color: var(--text-main);
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 4px;
+            background: var(--primary-blue);
+            border-radius: 2px;
+        }
+
+        /* ================= SEÇÃO SKILLS & STACKS REFORMULADA ================= */
+        .skills-grid-clean {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card-clean {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .skill-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.8rem;
+        }
+
+        .skill-card-header i {
+            font-size: 1.4rem;
+            color: var(--primary-blue);
+        }
+
+        .skill-card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .skill-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .skill-item-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .skill-item-info span.level {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .skill-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: var(--primary-blue);
+            border-radius: 3px;
+        }
+
+        /* ================= TRAJETÓRIA (TIMELINE CLEAN) ================= */
+        .timeline {
+            position: relative;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--border-color);
+            top: 0; bottom: 0;
+            left: 20px;
+            margin-left: -1px;
+        }
+        .timeline-item {
+            padding: 1.5rem 0 1.5rem 3rem;
+            position: relative;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--bg-color);
+            border: 3px solid var(--primary-blue);
+            border-radius: 50%;
+            top: 2.2rem;
+            left: 13px;
+            z-index: 1;
+        }
+        .timeline-content { padding: 1.5rem; }
+        .timeline-date { 
+            color: var(--primary-blue); 
+            font-family: var(--font-mono); 
+            font-size: 0.8rem; 
+            margin-bottom: 0.5rem; 
+            display: inline-block;
+            background: var(--light-blue-bg);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .timeline-title { color: var(--text-main); margin-bottom: 0.2rem; font-size: 1.2rem; }
+        .timeline-subtitle { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; font-weight: 500; }
+        
+        .impact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .impact-list li {
+            position: relative;
+            padding-left: 1.2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .impact-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+        .impact-highlight {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* ================= PROJETOS CLEAN ================= */
+        .projects-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .project-row {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 2rem;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .project-card-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+        }
+
+        .project-card-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-stack span {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            background: var(--light-blue-bg);
+            color: var(--primary-blue);
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .carousel-container,
+        .pdf-viewer-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid var(--border-color);
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pdf-viewer-container embed {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .media-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--surface-hover);
+            color: var(--text-muted);
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .media-placeholder i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(15, 23, 42, 0.8);
+            color: #fff;
+            border: 1px solid var(--border-color);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary-blue);
+        }
+
+        .carousel-btn.prev { left: 10px; }
+        .carousel-btn.next { right: 10px; }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: var(--primary-blue);
+            width: 16px;
+            border-radius: 8px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 8% 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .social-links a {
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            transition: color 0.2s;
+        }
+        .social-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Responsividade */
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 8rem;
+            }
+            .hero-content { align-items: center; }
+            .hero h1 { font-size: 2.8rem; }
+            .btn-group { justify-content: center; }
+            .hero-profile { order: -1; margin-bottom: 1rem; }
+            .profile-img-container { width: 220px; height: 220px; }
+
+            .project-row { grid-template-columns: 1fr; }
+            .carousel-container, .pdf-viewer-container { height: 260px; }
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            section { padding: 4rem 5%; }
+            .btn-group { flex-direction: column; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#home" class="logo">Elton<span>.</span>Araujo</a>
+        <div class="nav-container">
+            <nav>
+                <ul>
+                    <li><a href="#home">Sobre</a></li>
+                    <li><a href="#habilidades">Habilidades</a></li>
+                    <li><a href="#experiencia">Trajetória</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="theme-toggle" title="Alternar Tema">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="fade-in">Elton Lima <span>Araujo</span></h1>
+            <div class="typewriter" id="typewriter-text"></div>
+            <p class="fade-in">Estudante de Sistemas de Informação (IFSP) focado em soluções inovadoras de TI para serviços financeiros. Apaixonado por tecnologia, ciência de dados, arquiteturas e desenvolvimento de software.</p>
+            <div class="btn-group fade-in">
+                <a href="#projetos" class="btn btn-primary">Ver Projetos</a>
+                <a href="#contato" class="btn btn-outline">Entrar em Contato</a>
+            </div>
+        </div>
+
+        <div class="hero-profile fade-in">
+            <div class="profile-img-container">
+                <img src="sua-foto.jpg" alt="Foto de Elton Lima Araujo" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Elton+Araujo&size=300&background=0284c7&color=ffffff';">
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO SKILLS & TECH STACK REFORMULADA -->
+    <section id="habilidades">
+        <h2 class="section-title fade-in">Tech Stack & Habilidades</h2>
+        
+        <div class="skills-grid-clean fade-in">
+            
+            <!-- CATEGORIA 1 -->
+            <div class="skill-card-clean card-clean">
+                <div class="skill-card-header">
+                    <i class="fa-solid fa-code"></i>
+                    <h3>Linguagens</h3>
+                </div>
+                <div class="skill-items-list">
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>Python</span>
+                            <span class="level">Avançado</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>SQL</span>
+                            <span class="level">Intermediário</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 75%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>C / C++</span>
+                            <span class="level">Intermediário</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 70%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>Assembly (Neander)</span>
+                            <span class="level">Acadêmico</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 60%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORIA 2 -->
+            <div class="skill-card-clean card-clean">
+                <div class="skill-card-header">
+                    <i class="fa-solid fa-cubes"></i>
+                    <h3>Frameworks & Libs</h3>
+                </div>
+                <div class="skill-items-list">
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>React</span>
+                            <span class="level">Intermediário</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 75%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>OpenGL</span>
+                            <span class="level">Intermediário</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 65%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>NLTK (NLP)</span>
+                            <span class="level">Intermediário</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 70%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>Vite / Ant Design</span>
+                            <span class="level">Intermediário</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 70%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORIA 3 -->
+            <div class="skill-card-clean card-clean">
+                <div class="skill-card-header">
+                    <i class="fa-solid fa-sitemap"></i>
+                    <h3>Arquitetura & Engenharia</h3>
+                </div>
+                <div class="skill-items-list">
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>Programação Orientada a Objetos (POO)</span>
+                            <span class="level">Sólido</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>Padrão MVC</span>
+                            <span class="level">Sólido</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 80%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>Redes de Computadores</span>
+                            <span class="level">Sólido</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 80%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>Estruturas de Dados</span>
+                            <span class="level">Intermediário</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 75%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORIA 4 -->
+            <div class="skill-card-clean card-clean">
+                <div class="skill-card-header">
+                    <i class="fa-solid fa-wrench"></i>
+                    <h3>Ferramentas & Gestão</h3>
+                </div>
+                <div class="skill-items-list">
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>Git & GitHub</span>
+                            <span class="level">Avançado</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 85%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>Gestão de Processos (Admin)</span>
+                            <span class="level">Avançado</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>VS Code / Ambiente Dev</span>
+                            <span class="level">Avançado</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-item-info">
+                            <span>Notion / Pacote Office</span>
+                            <span class="level">Avançado</span>
+                        </div>
+                        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width: 90%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="experiencia">
+        <h2 class="section-title fade-in">Trajetória & Impacto</h2>
+        <div class="timeline fade-in">
+            
+            <div class="timeline-item">
+                <div class="timeline-content card-clean">
+                    <span class="timeline-date">Mai/2025 - Presente</span>
+                    <h3 class="timeline-title">Estagiário de TI</h3>
+                    <h4 class="timeline-subtitle">Ativa Investimentos S.A.</h4>
+                    <ul class="impact-list">
+                        <li><span class="impact-highlight">Automação de Relatórios:</span> Desenvolveu scripts que reduziram o tempo de consolidação de dados operacionais e otimizaram relatórios estratégicos.</li>
+                        <li><span class="impact-highlight">Estabilidade da Plataforma:</span> Monitoramento proativo de métricas de uso e saúde do sistema, garantindo alta disponibilidade financeira.</li>
+                        <li><span class="impact-highlight">Garantia de Qualidade (QA):</span> Execução de testes em atualizações críticas para prevenir falhas em produção.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content card-clean">
+                    <span class="timeline-date">Nov/2024 - Mai/2025</span>
+                    <h3 class="timeline-title">Monitor de Qualidade</h3>
+                    <h4 class="timeline-subtitle">Teleperformance CRM S.A.</h4>
+                    <ul class="impact-list">
+                        <li><span class="impact-highlight">Melhoria de SLAs e CSAT:</span> Avaliação de atendimentos com aplicação de feedbacks baseados em dados, elevando a satisfação dos clientes.</li>
+                        <li><span class="impact-highlight">Otimização de Processos:</span> Revisão e reestruturação de scripts operacionais, aumentando a eficiência do time.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content card-clean">
+                    <span class="timeline-date">2024 - 2027</span>
+                    <h3 class="timeline-title">Bacharelado em Sistemas de Informação</h3>
+                    <h4 class="timeline-subtitle">Instituto Federal de São Paulo (IFSP)</h4>
+                    <ul class="impact-list">
+                        <li><span class="impact-highlight">Formação Superior:</span> Foco em arquitetura de software, infraestrutura, computação gráfica e inteligência artificial.</li>
+                        <li><span class="impact-highlight">Destaque Acadêmico:</span> Artigo científico publicado na prestigiada Revista REGRASP sobre infraestrutura de redes.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content card-clean">
+                    <span class="timeline-date">Ensino Técnico</span>
+                    <h3 class="timeline-title">Técnico em Administração</h3>
+                    <h4 class="timeline-subtitle">Formação Profissionalizante</h4>
+                    <ul class="impact-list">
+                        <li><span class="impact-highlight">Visão de Negócios:</span> Base sólida em gestão organizacional, processos financeiros e análise de indicadores.</li>
+                        <li><span class="impact-highlight">Ponte TI & Negócio:</span> Habilidade para alinhar requisitos técnicos de desenvolvimento com objetivos comerciais.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projetos">
+        <h2 class="section-title fade-in">Projetos & Pesquisas</h2>
+        
+        <div class="projects-wrapper fade-in">
+            
+            <div class="project-row card-clean">
+                <div class="project-card-info">
+                    <h3>Simulador do Sistema Solar 3D</h3>
+                    <div class="tech-stack">
+                        <span>C++</span> <span>OpenGL</span> <span>Computação Gráfica</span>
+                    </div>
+                    <p>Simulação 3D interativa do sistema solar desenvolvida em C++ com a biblioteca gráfica OpenGL. O ambiente renderiza planetas texturizados, a Lua, os anéis de Saturno e um fundo gerado com 2.000 estrelas.</p>
+                    <div>
+                        <a href="https://github.com/joaogust/Sistema_Solar_OpenGL" target="_blank" class="btn btn-outline">Ver Repositório</a>
+                    </div>
+                </div>
+
+                <div class="carousel-container" data-carousel>
+                    <button class="carousel-btn prev" data-carousel-btn="prev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next" data-carousel-btn="next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="carousel-track" data-carousel-track>
+                        <div class="carousel-slide">
+                            <div class="media-placeholder">
+                                <i class="fa-solid fa-cubes-stacked"></i>
+                                <span>Demonstração 3D / Imagem 1</span>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="media-placeholder">
+                                <i class="fa-solid fa-globe"></i>
+                                <span>Renderização dos Planetas / Imagem 2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-dots" data-carousel-dots></div>
+                </div>
+            </div>
+
+            <div class="project-row card-clean">
+                <div class="project-card-info">
+                    <h3>IGDb - Catálogo de Jogos</h3>
+                    <div class="tech-stack">
+                        <span>React v19</span> <span>Vite</span> <span>Ant Design</span> <span>Context API</span>
+                    </div>
+                    <p>Single Page Application (SPA) inspirada no IMDb e Steam, que atua como um catálogo colaborativo de jogos. Possui sistema de autenticação simulado, navegação dinâmica e filtros avançados.</p>
+                    <div>
+                        <a href="https://github.com/AndreyGustavo267/catalogo-de-jogos.git" target="_blank" class="btn btn-outline">Ver Repositório</a>
+                    </div>
+                </div>
+
+                <div class="carousel-container" data-carousel>
+                    <button class="carousel-btn prev" data-carousel-btn="prev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next" data-carousel-btn="next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="carousel-track" data-carousel-track>
+                        <div class="carousel-slide">
+                            <div class="media-placeholder">
+                                <i class="fa-solid fa-gamepad"></i>
+                                <span>Interface do Catálogo / Imagem 1</span>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="media-placeholder">
+                                <i class="fa-solid fa-sliders"></i>
+                                <span>Filtros & Navegação / Imagem 2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-dots" data-carousel-dots></div>
+                </div>
+            </div>
+
+            <div class="project-row card-clean">
+                <div class="project-card-info">
+                    <h3>Detector de Plágio via Álgebra Linear</h3>
+                    <div class="tech-stack">
+                        <span>Python</span> <span>NLTK (NLP)</span> <span>Matemática Aplicada</span>
+                    </div>
+                    <p>Software de NLP que converte textos em vetores numéricos Rⁿ utilizando ponderação TF-IDF. O sistema determina o grau de similaridade textual calculando manualmente o Cosseno do Ângulo.</p>
+                    <div>
+                        <a href="https://github.com/joaogust/SPOMVAL_Detector-de-Plagios.git" target="_blank" class="btn btn-outline">Ver Repositório</a>
+                    </div>
+                </div>
+
+                <div class="carousel-container" data-carousel>
+                    <button class="carousel-btn prev" data-carousel-btn="prev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next" data-carousel-btn="next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="carousel-track" data-carousel-track>
+                        <div class="carousel-slide">
+                            <div class="media-placeholder">
+                                <i class="fa-solid fa-square-root-variable"></i>
+                                <span>Análise Vetorial / Imagem 1</span>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="media-placeholder">
+                                <i class="fa-solid fa-file-contract"></i>
+                                <span>Resultado do Comparador / Imagem 2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-dots" data-carousel-dots></div>
+                </div>
+            </div>
+
+            <div class="project-row card-clean">
+                <div class="project-card-info">
+                    <h3>Sistema Bancário</h3>
+                    <div class="tech-stack">
+                        <span>Python</span> <span>POO</span> <span>Regras de Negócio</span>
+                    </div>
+                    <p>Aplicação focada em simular a lógica de operações financeiras. Implementa controle de saldo, transações, validações de segurança e conceitos sólidos de Programação Orientada a Objetos.</p>
+                    <div>
+                        <a href="https://github.com/joaogust/Sistema-Bancario" target="_blank" class="btn btn-outline">Ver Repositório</a>
+                    </div>
+                </div>
+
+                <div class="carousel-container" data-carousel>
+                    <button class="carousel-btn prev" data-carousel-btn="prev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next" data-carousel-btn="next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="carousel-track" data-carousel-track>
+                        <div class="carousel-slide">
+                            <div class="media-placeholder">
+                                <i class="fa-solid fa-building-columns"></i>
+                                <span>Fluxo de Transações / Imagem 1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-dots" data-carousel-dots></div>
+                </div>
+            </div>
+
+            <div class="project-row card-clean">
+                <div class="project-card-info">
+                    <h3>Montador Arquitetura Neander</h3>
+                    <div class="tech-stack">
+                        <span>Arquitetura de Computadores</span> <span>Assembly</span>
+                    </div>
+                    <p>Tradutor de código construído para converter instruções em linguagem de montagem (Assembly) para linguagem de máquina de baixo nível, baseado no modelo hipotético da arquitetura Neander.</p>
+                    <div>
+                        <a href="https://github.com/tgalva0/Neander-Assembler" target="_blank" class="btn btn-outline">Ver Repositório</a>
+                    </div>
+                </div>
+
+                <div class="carousel-container" data-carousel>
+                    <button class="carousel-btn prev" data-carousel-btn="prev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next" data-carousel-btn="next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="carousel-track" data-carousel-track>
+                        <div class="carousel-slide">
+                            <div class="media-placeholder">
+                                <i class="fa-solid fa-microchip"></i>
+                                <span>Conversão Assembly / Imagem 1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-dots" data-carousel-dots></div>
+                </div>
+            </div>
+
+            <div class="project-row card-clean">
+                <div class="project-card-info">
+                    <h3>Artigo de Redes de Computadores</h3>
+                    <div class="tech-stack">
+                        <span>Pesquisa Acadêmica</span> <span>Infraestrutura</span> <span>Redes</span>
+                    </div>
+                    <p>Trabalho científico focado em infraestrutura e redes de computadores. A pesquisa foi oficialmente reconhecida e publicada na prestigiada Revista REGRASP.</p>
+                    <div>
+                        <a href="https://regrasp.spo.ifsp.edu.br/index.php/regrasp/article/view/1300" target="_blank" class="btn btn-outline">Ler na REGRASP</a>
+                    </div>
+                </div>
+
+                <div class="pdf-viewer-container">
+                    <embed src="artigo-redes.pdf" type="application/pdf">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contato">
+        <h2 class="section-title fade-in" style="font-size: 1.8rem;">Vamos Conectar</h2>
+        <p class="fade-in" style="color: var(--text-muted); margin-bottom: 2rem;">Aberto a novas oportunidades em tecnologia e desenvolvimento.</p>
+        
+        <div class="social-links fade-in">
+            <a href="mailto:eltonlimaaraujo@outlook.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/elton-lima-araujo" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/Elton1466" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+        
+        <p style="color: var(--text-muted); font-size: 0.85rem;">© 2026 Elton Lima Araujo. Desenvolvido com HTML, CSS e JS.</p>
+    </footer>
+
+    <script>
+        // 1. Alternador de Tema
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = themeToggleBtn.querySelector('i');
+        const body = document.body;
+
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'light') {
+            body.classList.add('light-mode');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            if (body.classList.contains('light-mode')) {
+                localStorage.setItem('theme', 'light');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                localStorage.setItem('theme', 'dark');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // 2. Typewriter Effect
+        const texts = ["Desenvolvedor em Formação", "Foco em TI & Inovação", "Arquitetura, Redes & Código"];
+        let count = 0, index = 0, currentText = '', letter = '', isDeleting = false;
+
+        function type() {
+            if (count === texts.length) { count = 0; }
+            currentText = texts[count];
+
+            if (isDeleting) {
+                letter = currentText.slice(0, --index);
+            } else {
+                letter = currentText.slice(0, ++index);
+            }
+
+            document.getElementById('typewriter-text').textContent = letter + '|';
+
+            let typeSpeed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && letter.length === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && letter.length === 0) {
+                isDeleting = false;
+                count++;
+                typeSpeed = 400;
+            }
+            setTimeout(type, typeSpeed);
+        }
+        document.addEventListener('DOMContentLoaded', type);
+
+        // 3. Scroll Fade-In
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+        // 4. Carrossel de Projetos
+        document.querySelectorAll('[data-carousel]').forEach(carousel => {
+            const track = carousel.querySelector('[data-carousel-track]');
+            const slides = Array.from(track.children);
+            const nextButton = carousel.querySelector('[data-carousel-btn="next"]');
+            const prevButton = carousel.querySelector('[data-carousel-btn="prev"]');
+            const dotsNav = carousel.querySelector('[data-carousel-dots]');
+            let currentIndex = 0;
+
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsNav.appendChild(dot);
+            });
+
+            const dots = Array.from(dotsNav.children);
+
+            function updateCarousel() {
+                track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                dots.forEach((dot, index) => dot.classList.toggle('active', index === currentIndex));
+            }
+
+            function goToSlide(index) {
+                currentIndex = index;
+                updateCarousel();
+            }
+
+            nextButton.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateCarousel();
+            });
+
+            prevButton.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                updateCarousel();
+            });
+        });
+    </script>
+</body>
+</html>
