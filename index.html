@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Estilos CSS / Design System -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 
     <!-- CDNs: Three.js (WebGL 3D Engine) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -23,7 +23,7 @@
     <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.umd.js"></script>
 
     <!-- Script Principal da Aplicação com defer -->
-    <script src="script.js" defer></script>
+    <script src="assets/js/script.js" defer></script>
 </head>
 <body>
 
@@ -31,7 +31,7 @@
     <header>
         <a href="#home" class="logo">Elton<span>.</span>Araujo</a>
         <div class="nav-container">
-            <nav aria-label="Navegação Principal">
+            <nav aria-label="Navegação Principal" id="primary-nav">
                 <ul>
                     <li><a href="#home">Sobre</a></li>
                     <li><a href="#habilidades">Habilidades</a></li>
@@ -41,6 +41,9 @@
             </nav>
             <button class="theme-toggle" id="theme-toggle" title="Alternar Tema" aria-label="Alternar entre modo claro e escuro">
                 <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="primary-nav" title="Menu de navegação">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
             </button>
         </div>
     </header>

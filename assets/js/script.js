@@ -10,19 +10,22 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Inicializar Gerenciador de Temas
     initThemeManager();
 
-    // 2. Inicializar Three.js WebGL Hero Engine
+    // 2. Inicializar Menu Mobile Responsivo (IHC & WCAG 2.1 AA)
+    initMobileMenu();
+
+    // 3. Inicializar Three.js WebGL Hero Engine
     initThreeJSHero();
 
-    // 3. Inicializar GSAP + ScrollTrigger (Coreografia de Entrada)
+    // 4. Inicializar GSAP + ScrollTrigger (Coreografia de Entrada)
     initGSAPScrollAnimations();
 
-    // 4. Inicializar Motion One (Micro-interações de UI)
+    // 5. Inicializar Motion One (Micro-interações de UI)
     initMotionMicroInteractions();
 
-    // 5. Inicializar Typewriter Effect
+    // 6. Inicializar Typewriter Effect
     initTypewriter();
 
-    // 6. Inicializar Carrosséis de Projetos
+    // 7. Inicializar Carrosséis de Projetos
     initCarousels();
 });
 
@@ -68,6 +71,65 @@ function initThemeManager() {
             themeListeners.forEach(cb => cb(currentTheme));
         });
     }
+}
+
+/* ====================================================================
+   1.1 MENU MOBILE RESPONSIVO & ACESSIBILIDADE (WCAG 2.1 AA)
+   ==================================================================== */
+function initMobileMenu() {
+    const menuToggleBtn = document.getElementById('menu-toggle');
+    const primaryNav = document.getElementById('primary-nav');
+    const menuIcon = menuToggleBtn ? menuToggleBtn.querySelector('i') : null;
+
+    if (!menuToggleBtn || !primaryNav) return;
+
+    function toggleMenu(show) {
+        const isExpanded = show !== undefined ? show : primaryNav.classList.contains('active');
+        const shouldBeActive = !isExpanded;
+
+        primaryNav.classList.toggle('active', shouldBeActive);
+        menuToggleBtn.setAttribute('aria-expanded', shouldBeActive ? 'true' : 'false');
+        menuToggleBtn.setAttribute('aria-label', shouldBeActive ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+
+        if (menuIcon) {
+            if (shouldBeActive) {
+                menuIcon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                menuIcon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+    }
+
+    menuToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu();
+    });
+
+    // Fechar menu ao clicar em qualquer link interno de navegação
+    const navLinks = primaryNav.querySelectorAll('a');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (primaryNav.classList.contains('active')) {
+                toggleMenu(true);
+            }
+        });
+    });
+
+    // Fechar menu ao pressionar a tecla ESC
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && primaryNav.classList.contains('active')) {
+            toggleMenu(true);
+            menuToggleBtn.focus();
+        }
+    });
+
+    // Fechar menu ao clicar fora do cabeçalho
+    document.addEventListener('click', (e) => {
+        const header = document.querySelector('header');
+        if (primaryNav.classList.contains('active') && header && !header.contains(e.target)) {
+            toggleMenu(true);
+        }
+    });
 }
 
 /* ====================================================================
