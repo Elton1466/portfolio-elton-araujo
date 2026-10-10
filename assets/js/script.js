@@ -728,10 +728,13 @@ function initTypewriter() {
 /* ====================================================================
    6. CARROSSÉIS DE PROJETOS
    ==================================================================== */
+/* ====================================================================
+   6. CARROSSÉIS DE PROJETOS & ACESSIBILIDADE (WCAG 2.1 AA)
+   ==================================================================== */
 function initCarousels() {
     const carousels = document.querySelectorAll('[data-carousel]');
 
-    carousels.forEach(carousel => {
+    carousels.forEach((carousel, carouselIdx) => {
         const track = carousel.querySelector('[data-carousel-track]');
         if (!track) return;
 
@@ -743,13 +746,30 @@ function initCarousels() {
 
         if (!slides.length) return;
 
+        // Configuração de Acessibilidade WAI-ARIA no Carrossel
+        carousel.setAttribute('role', 'region');
+        carousel.setAttribute('aria-roledescription', 'carousel');
+        carousel.setAttribute('tabindex', '0');
+        carousel.setAttribute('aria-label', `Carrossel de imagens do projeto ${carouselIdx + 1}`);
+
+        slides.forEach((slide, i) => {
+            slide.setAttribute('role', 'group');
+            slide.setAttribute('aria-roledescription', 'slide');
+            slide.setAttribute('aria-label', `Slide ${i + 1} de ${slides.length}`);
+        });
+
         if (dotsNav) {
             dotsNav.innerHTML = '';
             slides.forEach((_, i) => {
                 const dot = document.createElement('button');
                 dot.classList.add('dot');
-                dot.setAttribute('aria-label', `Ir para o slide ${i + 1}`);
-                if (i === 0) dot.classList.add('active');
+                dot.setAttribute('aria-label', `Ir para o slide ${i + 1} de ${slides.length}`);
+                if (i === 0) {
+                    dot.classList.add('active');
+                    dot.setAttribute('aria-current', 'true');
+                } else {
+                    dot.setAttribute('aria-current', 'false');
+                }
                 dot.addEventListener('click', () => goToSlide(i));
                 dotsNav.appendChild(dot);
             });
@@ -760,7 +780,9 @@ function initCarousels() {
         function updateCarousel() {
             track.style.transform = `translateX(-${currentIndex * 100}%)`;
             dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentIndex);
+                const isActive = index === currentIndex;
+                dot.classList.toggle('active', isActive);
+                dot.setAttribute('aria-current', isActive ? 'true' : 'false');
             });
         }
 
@@ -782,5 +804,45 @@ function initCarousels() {
                 updateCarousel();
             });
         }
+
+        // Navegação por Teclado (Setas Esquerda / Direita) ao focar no carrossel
+        carousel.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                currentIndex = (currentIndex + 1) % slides.length;
+                updateCarousel();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                updateCarousel();
+            }
+        });
+
+        // Suporte a Gestos de Toque (Touch Swipe para Mobile)
+        let startX = 0;
+        let endX = 0;
+
+        carousel.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                startX = e.touches[0].clientX;
+            }
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', (e) => {
+            if (e.changedTouches.length > 0) {
+                endX = e.changedTouches[0].clientX;
+                const diffX = startX - endX;
+                if (Math.abs(diffX) > 40) {
+                    if (diffX > 0) {
+                        // Swipe para a esquerda (próximo slide)
+                        currentIndex = (currentIndex + 1) % slides.length;
+                    } else {
+                        // Swipe para a direita (slide anterior)
+                        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+                    }
+                    updateCarousel();
+                }
+            }
+        }, { passive: true });
     });
 }
