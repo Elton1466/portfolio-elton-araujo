@@ -1,0 +1,24 @@
+# Local audit & nested repository workspaces (never commit)
+github-audit-workspace/
+meus_repositorios_github/
+
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Node / Build / Deployment artifacts
+node_modules/
+.vercel/
+dist/
+build/
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
