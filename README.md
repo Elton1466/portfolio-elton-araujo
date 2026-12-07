@@ -11,7 +11,7 @@
 
 Personal software engineering portfolio showcasing full-stack, data science, systems, and mobile projects with interactive WebGL 3D visuals, WCAG 2.1 AA accessibility, and automated CI/CD deployment.
 
-**Live Site:** [https://elton1466.github.io/portfolio-elton-araujo/](https://elton1466.github.io/portfolio-elton-araujo/)
+**Live Site:** [https://portfolio-elton-araujo.vercel.app/](https://portfolio-elton-araujo.vercel.app/)
 
 ---
 
@@ -74,6 +74,10 @@ Open `http://localhost:8080` in your browser.
 ```bash
 npx htmlhint index.html
 ```
+
+## AI Assistance Note
+
+AI coding tools were used as a development assistant during refactoring, accessibility review, documentation, and CI/CD setup. All design decisions, code reviews, and validations were conducted and verified by the author.
 
 ## Contact
 
